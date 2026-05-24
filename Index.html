@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Maasi! ✨</title>
+    <style>
+        :root {
+            --cream: #fffdf9;
+            --pastel-pink: #ffd6d6;
+            --pastel-yellow: #fffae0;
+            --pastel-green: #e3f2fd;
+            --text-dark: #4a3e3d;
+            --accent-gold: #d4af37;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        body {
+            background-color: #f5efe6;
+            background-image: radial-gradient(#dfd7ca 1px, transparent 1px);
+            background-size: 20px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 15px;
+            color: var(--text-dark);
+        }
+
+        /* Main Envelope/Gift Box Container */
+        .gift-container {
+            width: 100%;
+            max-width: 650px;
+            background: var(--cream);
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            border: 1px solid #e8dec9;
+            position: relative;
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Card Header deco */
+        .card-header {
+            text-align: center;
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: #a39587;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        /* Screen Wrapper */
+        .display-window {
+            background: #faf6f0;
+            border: 1px solid #f0e6d2;
+            border-radius: 12px;
+            flex-grow: 1;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .page {
+            display: none;
+            height: 100%;
+            width: 100%;
+            padding: 25px;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.6s ease-in-out;
+        }
+
+        .page.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- PAGE 1: THE ENVELOPE UNWRAP --- */
+        .envelope-wrapper {
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .envelope-wrapper:hover {
+            transform: scale(1.05);
+        }
+
+        .gift-icon {
+            font-size: 70px;
+            margin-bottom: 15px;
+            display: inline-block;
+            animation: float 2s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .open-btn {
+            background: #4a3e3d;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 25px;
+            letter-spacing: 1px;
+            cursor: pointer;
+            margin-top: 15px;
+            box-shadow: 0 4px 10px rgba(74, 62, 61, 0.2);
+        }
+
+        /* --- PAGE 2: THE MAIN WISH --- */
+        .polaroid-stack {
+            background: white;
+            padding: 12px 12px 35px 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+            border: 1px solid #eee;
+            transform: rotate(-1.5deg);
+            width: 220px;
+            margin-bottom: 20px;
+        }
+
+        .polaroid-stack img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .birthday-title {
+            font-size: 22px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 10px;
+            color: #b85c5c;
+        }
+
+        .next-btn {
+            background: none;
+            border: 1px solid var(--text-dark);
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13px;
+            margin-top: 15px;
+            transition: all 0.2s;
+        }
+
+        .next-btn:hover {
+            background: var(--text-dark);
+            color: white;
+        }
+
+        /* --- PAGE 3: MEMORY SCRAPBOOK --- */
+        .scrapbook-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            width: 100%;
+            overflow-y: auto;
+            max-height: 380px;
+            padding: 5px;
+        }
+
+        .scrapbook-item {
+            background: white;
+            border: 1px solid #eae1d1;
+            border-radius: 8px;
+            padding: 10px;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+            transition: transform 0.2s;
+        }
+
+        .scrapbook-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.05);
+        }
+
+        .scrapbook-item img {
+            width: 100%;
+            height: 110px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .scrapbook-item p {
+            font-size: 11px;
+            margin-top: 6px;
+            color: #8c7e73;
+        }
+
+        /* Aesthetic Letter Modal PopUp */
+        .letter-modal {
+            display: none;
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(250, 246, 240, 0.98);
+            z-index: 100;
+            padding: 30px;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .letter-modal img {
+            max-width: 100%;
+            max-height: 50%;
+            border-radius: 6px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .letter-modal p {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 13px;
+            line-height: 1.6;
+            max-width: 85%;
+            overflow-y: auto;
+            color: var(--text-dark);
+        }
+
+        .close-modal {
+            margin-top: 20px;
+            background: none;
+            border: 1px solid #b85c5c;
+            color: #b85c5c;
+            padding: 6px 16px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .close-modal:hover {
+            background: #b85c5c;
+            color: white;
+        }
+
+        /* 📱 RESPONSIVE LAYOUT */
+        @media (max-width: 500px) {
+            .gift-container {
+                padding: 15px;
+            }
+            .page {
+                padding: 15px;
+            }
+            .scrapbook-grid {
+                grid-template-columns: 1fr;
+            }
+            .birthday-title {
+                font-size: 18px;
+            }
+            .polaroid-stack {
+                width: 160px;
+            }
+            .polaroid-stack img {
+                height: 130px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="gift-container">
+        <div class="card-header">
+            ✨ Specially Made For Maasi ✨
+        </div>
+
+        <div class="display-window">
+
+            <div id="page1" class="page active">
+                <div class="envelope-wrapper" onclick="goToPage(2)">
+                    <div class="gift-icon">🎁</div>
+                    <h2 style="font-size: 16px; font-weight: normal; margin-bottom: 5px;">A special digital delivery...</h2>
+                    <p style="font-size: 12px; color: #a39587;">Tap anywhere to unwrap</p>
+                    <button type="button" class="open-btn">OPEN LETTER</button>
+                </div>
+            </div>
+
+            <div id="page2" class="page">
+                <div class="polaroid-stack">
+                    <img src="Img/maasi.png" alt="Dear Maasi">
+                </div>
+                <h1 class="birthday-title">Happy Birthday, Maasi! ❤️</h1>
+                <p style="font-size: 13px; text-align: center; color: #7c6e64; max-width: 85%; line-height: 1.5;">
+                    To the most wonderful, loving, and supportive Maasi in the world. Thank you for always being my guiding star and a maasi kam bhen!!💓.
+                </p>
+                <button type="button" class="next-btn" onclick="goToPage(3)">View Memory Box →</button>
+            </div>
+
+            <div id="page3" class="page">
+                <p style="font-size: 12px; color: #b85c5c; align-self: flex-start; margin-bottom: 10px; font-weight: bold;">✨ TAP TO OPEN EACH MEMORY:</p>
+                
+                <div class="scrapbook-grid">
+                    
+                    <div class="scrapbook-item" onclick="openModal('Img/maasi2.png', 'Dear Maasi, wishing you a year filled with endless laughter, pristine health, and absolute joy. May every single one of your dreams turn into reality today!')">
+                        <img src="Img/maasi2.png" alt="Wish 1">
+                        <p>🌸 Birthday Wishes</p>
+                    </div>
+
+                    <div class="scrapbook-item" onclick="openModal('Img/maasi 2.png', 'Thank you for all the warm hugs, secret treatments, and late-night talks. Having you as my Maasi is the biggest blessing!')">
+                        <img src="Img/maasi 2.png" alt="Wish 2">
+                        <p>✨ My Second Mother</p>
+                    </div>
+
+                    <div class="scrapbook-item" onclick="openModal('Img/maasi34.png', 'Looking back at our best family pictures reminds me how your presence makes every family gathering ten times more vibrant and fun!')">
+                        <img src="Img/maasi34.png" alt="Wish 3">
+                        <p>📸 Favorite Memories</p>
+                    </div>
+
+                    <div class="scrapbook-item" onclick="openModal('', 'To my dearest Maasi, on your special day, I want to remind you how deeply loved and respected you are. Thank you for bringing so much brightness into my lives. Have an incredibly fantastic day ahead! Happy Birthday once again! 🎉🎂❤️')">
+                        <div style="height:110px; background:#fcf9f2; display:flex; align-items:center; justify-content:center; border-radius:4px; font-size:28px; border: 1px dashed #cbd5e1;">✉️</div>
+                        <p>Message For Youu!👀</p>
+                    </div>
+
+                </div>
+                
+                <button type="button" class="next-btn" style="margin-top: 10px;" onclick="goToPage(2)">← Go Back</button>
+            </div>
+
+            <div id="scrapbookModal" class="letter-modal">
+                <img id="modalImg" src="" alt="Memory">
+                <p id="modalText"></p>
+                <button type="button" class="close-modal" onclick="closeModal()">CLOSE MEMORY</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function goToPage(pageNum) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.getElementById('page' + pageNum).classList.add('active');
+        }
+
+        function openModal(imgSrc, textContent) {
+            const modalImg = document.getElementById('modalImg');
+            if(imgSrc) {
+                modalImg.src = imgSrc;
+                modalImg.style.display = 'block';
+            } else {
+                modalImg.style.display = 'none';
+            }
+            document.getElementById('modalText').innerText = textContent;
+            document.getElementById('scrapbookModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('scrapbookModal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
